@@ -9,7 +9,7 @@ The project demonstrates practical LLM integration, structured output validation
 [![Python](https://img.shields.io/badge/Python-3.13-blue)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-REST_API-009688)](https://fastapi.tiangolo.com/)
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED)](https://www.docker.com/)
-[![CI](https://github.com/YOUR_USERNAME/ai-customer-support-classifier/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_USERNAME/ai-customer-support-classifier/actions/workflows/ci.yml)
+[![CI](https://github.com/oumaimabnz/ai-customer-support-classifier/actions/workflows/ci.yml/badge.svg)](https://github.com/oumaimabnz/ai-customer-support-classifier/actions/workflows/ci.yml)
 
 ## Key Features
 
