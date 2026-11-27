@@ -1,0 +1,26 @@
+message,expected_category,predicted_category,correct
+I was billed after cancelling my subscription.,billing,billing,True
+The total on my invoice does not match the amount I paid.,billing,billing,True
+Why did my monthly membership fee increase?,billing,billing,True
+My credit card was charged for an order I never placed.,billing,billing,True
+Can I update the payment method for my next renewal?,billing,billing,True
+The courier delivered my parcel to the wrong address.,shipping,shipping,True
+My tracking link has not updated in several days.,shipping,shipping,True
+Can I redirect my package to a pickup point?,shipping,shipping,True
+The delivery status says completed but nothing arrived.,shipping,shipping,True
+Do you offer express delivery to rural areas?,shipping,shipping,True
+The jacket I ordered is too small and I want a different size.,returns,returns,True
+How many days do I have to send an item back?,returns,returns,True
+I received a damaged item and would like an exchange.,returns,returns,True
+Can I return an opened package?,returns,returns,True
+Where can I download the label to send my purchase back?,returns,returns,True
+Is this laptop compatible with an external 4K monitor?,product_question,product_question,True
+Does the coffee machine have an automatic cleaning function?,product_question,product_question,True
+Will this backpack fit a 16-inch laptop?,product_question,product_question,True
+Is the blue version of this product currently in stock?,product_question,product_question,True
+What materials are used in this winter coat?,product_question,product_question,True
+How can I enable two-factor authentication on my account?,other,product_question,False
+What are your customer service opening hours?,other,other,True
+Can I change the email address linked to my profile?,other,other,True
+Does your company have a branch in Frankfurt?,other,other,True
+How can I unsubscribe from promotional emails?,other,other,True

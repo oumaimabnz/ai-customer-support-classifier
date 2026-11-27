@@ -1,0 +1,51 @@
+message,expected_category,predicted_category,correct
+I was charged twice for the same order.,billing,billing,True
+Why is there an extra fee on my invoice?,billing,billing,True
+My payment was declined but the money left my account.,billing,billing,True
+Can you send me a copy of my receipt?,billing,billing,True
+I used a discount code but paid the full price.,billing,billing,True
+When will my refund appear on my credit card?,billing,billing,True
+I need to update the billing address on my invoice.,billing,billing,True
+Why was my subscription renewed automatically?,billing,product_question,False
+Can I pay for my order in installments?,billing,billing,True
+The total amount on my bill is incorrect.,billing,billing,True
+My package has not arrived yet.,shipping,shipping,True
+Where can I find the tracking number for my order?,shipping,shipping,True
+The delivery date has passed and I still have nothing.,shipping,shipping,True
+Can you change the delivery address before dispatch?,shipping,shipping,True
+My tracking information has not updated for three days.,shipping,shipping,True
+Do you offer express delivery to Germany?,shipping,shipping,True
+The courier says my parcel was delivered but I cannot find it.,shipping,shipping,True
+How much does international shipping cost?,shipping,shipping,True
+Can you tell me when my order will be shipped?,shipping,shipping,True
+My package seems to be stuck at customs.,shipping,shipping,True
+I want to return the shoes because they are too small.,returns,returns,True
+How do I exchange this jacket for a larger size?,returns,returns,True
+What is your return policy for opened products?,returns,returns,True
+I received the wrong color and want to send it back.,returns,returns,True
+Can I return an item without the original packaging?,returns,returns,True
+I would like to exchange my damaged headphones.,returns,returns,True
+How many days do I have to return my purchase?,returns,returns,True
+Where can I download a return shipping label?,returns,returns,True
+I changed my mind and no longer want this product.,returns,returns,True
+Can I exchange an online purchase at your physical store?,returns,returns,True
+Does this laptop support Bluetooth 5.3?,product_question,product_question,True
+Is this phone available in blue?,product_question,product_question,True
+What are the dimensions of this desk?,product_question,product_question,True
+Is this charger compatible with an iPhone 15?,product_question,product_question,True
+Does the camera work in low-light conditions?,product_question,product_question,True
+Is the jacket made from waterproof material?,product_question,product_question,True
+How long does the battery last on this smartwatch?,product_question,product_question,True
+Does this monitor have an HDMI port?,product_question,product_question,True
+Is this product suitable for children under five?,product_question,product_question,True
+When will the 256GB version be back in stock?,product_question,product_question,True
+Thank you for your excellent customer service!,other,other,True
+How can I contact your support team by phone?,other,other,True
+What are your store opening hours?,other,other,True
+Do you have a physical shop in Berlin?,other,product_question,False
+I would like to apply for a job at your company.,other,other,True
+Where can I read your privacy policy?,other,other,True
+Can I delete my customer account?,other,other,True
+How do I change the password for my account?,other,product_question,False
+I would like to leave feedback about your website.,other,other,True
+Do you have a loyalty program for regular customers?,other,product_question,False

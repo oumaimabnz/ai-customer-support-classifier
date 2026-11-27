@@ -1,0 +1,26 @@
+message,expected_category
+"I was billed after cancelling my subscription.",billing
+"The total on my invoice does not match the amount I paid.",billing
+"Why did my monthly membership fee increase?",billing
+"My credit card was charged for an order I never placed.",billing
+"Can I update the payment method for my next renewal?",billing
+"The courier delivered my parcel to the wrong address.",shipping
+"My tracking link has not updated in several days.",shipping
+"Can I redirect my package to a pickup point?",shipping
+"The delivery status says completed but nothing arrived.",shipping
+"Do you offer express delivery to rural areas?",shipping
+"The jacket I ordered is too small and I want a different size.",returns
+"How many days do I have to send an item back?",returns
+"I received a damaged item and would like an exchange.",returns
+"Can I return an opened package?",returns
+"Where can I download the label to send my purchase back?",returns
+"Is this laptop compatible with an external 4K monitor?",product_question
+"Does the coffee machine have an automatic cleaning function?",product_question
+"Will this backpack fit a 16-inch laptop?",product_question
+"Is the blue version of this product currently in stock?",product_question
+"What materials are used in this winter coat?",product_question
+"How can I enable two-factor authentication on my account?",other
+"What are your customer service opening hours?",other
+"Can I change the email address linked to my profile?",other
+"Does your company have a branch in Frankfurt?",other
+"How can I unsubscribe from promotional emails?",other
