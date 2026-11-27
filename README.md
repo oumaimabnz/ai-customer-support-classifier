@@ -1,64 +1,74 @@
 # AI Customer Support Classifier
 
-A local LLM-powered customer support classification API built with **Python, FastAPI, Ollama, and Docker**.
+**Local LLM-powered customer support classification API built with Python, FastAPI, Ollama, and Docker.**
 
-The application automatically classifies customer support messages into five predefined categories using a locally hosted language model. It includes structured output validation, automated tests, API health checks, and a reproducible evaluation workflow.
+A backend application that automatically categorizes customer support messages using a locally hosted language model.
 
-## Features
+The project demonstrates practical LLM integration, structured output validation, REST API development, automated testing, containerization, continuous integration, and model evaluation.
 
-- **Local LLM inference:** Uses Ollama with `llama3.2:3b`, without requiring an external inference API.
-- **REST API:** Exposes classification through FastAPI.
-- **Structured output:** Returns machine-readable JSON classifications.
-- **Input validation:** Uses Pydantic to validate incoming requests.
-- **Error handling:** Handles model connectivity failures, timeouts, and upstream errors.
-- **Health checks:** Provides liveness and readiness endpoints.
-- **Containerization:** Supports Docker and Docker Compose.
-- **Automated testing:** Includes 14 tests using pytest and mocked model responses.
-- **Continuous integration:** GitHub Actions workflow for automated tests and linting.
-- **Model evaluation:** Includes labeled datasets, prompt comparisons, and classification metrics.
+[![Python](https://img.shields.io/badge/Python-3.13-blue)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-REST_API-009688)](https://fastapi.tiangolo.com/)
+[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED)](https://www.docker.com/)
+[![CI](https://github.com/YOUR_USERNAME/ai-customer-support-classifier/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_USERNAME/ai-customer-support-classifier/actions/workflows/ci.yml)
+
+## Key Features
+
+- **Local LLM inference:** Uses Ollama and `llama3.2:3b` without relying on an external inference API.
+- **REST API:** FastAPI endpoint for classifying customer messages.
+- **Structured output:** JSON-based classification with predefined categories.
+- **Input validation:** Pydantic request validation.
+- **Error handling:** Handles model connection failures, timeouts, and upstream errors.
+- **Health monitoring:** Separate liveness and readiness endpoints.
+- **Containerization:** Docker and Docker Compose support.
+- **Automated testing:** 14 unit/API tests and one real-model integration test.
+- **Continuous integration:** GitHub Actions executes unit/API tests and Ruff checks.
+- **Model evaluation:** Reproducible datasets, prompt comparisons, and classification metrics.
 
 ## Technology Stack
 
-| Category | Technologies |
+| Component | Technologies |
 |---|---|
-| Language | Python 3.13 |
-| API framework | FastAPI, Pydantic |
-| LLM inference | Ollama, Llama 3.2 3B |
-| HTTP client | HTTPX |
-| Testing | pytest |
+| Programming language | Python 3.13 |
+| Backend | FastAPI, Pydantic |
+| LLM | Ollama, Llama 3.2 3B |
+| HTTP | HTTPX |
+| Testing | pytest, unittest.mock |
 | Code quality | Ruff |
 | Containerization | Docker, Docker Compose |
-| CI | GitHub Actions |
+| CI/CD | GitHub Actions |
+| Evaluation | Python, labeled CSV datasets |
 
-## Architecture
+## System Architecture
 
 ```text
-                    Customer Support Message
-                              |
-                              v
-                     FastAPI REST API
-                       POST /classify
-                              |
-                              v
-                    Pydantic Validation
-                              |
-                              v
-                     Classification Logic
-                              |
-                              v
-                        Ollama Client
-                              |
-                              v
-                    Local Llama 3.2 3B
-                              |
-                              v
-                    Category Validation
-                              |
-                              v
-                       JSON Response
+             Customer Support Message
+                        |
+                        v
+                 FastAPI REST API
+                   POST /classify
+                        |
+                        v
+                Pydantic Validation
+                        |
+                        v
+               Classification Logic
+                        |
+                        v
+                   Ollama Client
+                        |
+                        v
+                Local Llama 3.2 3B
+                        |
+                        v
+                Category Validation
+                        |
+                        v
+                   JSON Response
 ```
 
-The API communicates with a locally running Ollama server. When deployed through Docker Compose, the API runs inside a container while Ollama runs on the host machine.
+The application communicates with a locally running Ollama server.
+
+When using Docker Compose, the FastAPI application runs inside a container and communicates with Ollama running on the host machine.
 
 ## Classification Categories
 
@@ -70,14 +80,14 @@ The API communicates with a locally running Ollama server. When deployed through
 | `product_question` | Product features, specifications, and compatibility |
 | `other` | General inquiries and account-related questions |
 
-Each message receives exactly one category.
+Each request produces one classification category.
 
 ## Getting Started
 
 ### Prerequisites
 
 - Python 3.13
-- Ollama installed locally
+- Ollama
 - Git
 - Docker Desktop (optional)
 
@@ -90,13 +100,13 @@ cd ai-customer-support-classifier
 
 Replace `YOUR_USERNAME` with your GitHub username.
 
-### 2. Install the Ollama model
+### 2. Download the language model
 
 ```bash
 ollama pull llama3.2:3b
 ```
 
-Ensure the Ollama service is running.
+Make sure the Ollama service is running.
 
 ### 3. Create a virtual environment
 
@@ -104,10 +114,16 @@ Ensure the Ollama service is running.
 python -m venv .venv
 ```
 
-On Windows PowerShell:
+Activate it on Windows PowerShell:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
+```
+
+On Linux or macOS:
+
+```bash
+source .venv/bin/activate
 ```
 
 ### 4. Install dependencies
@@ -120,7 +136,7 @@ python -m pip install -r requirements.txt
 
 Copy `.env.example` to `.env`.
 
-Example configuration:
+Example:
 
 ```dotenv
 OLLAMA_MODEL=llama3.2:3b
@@ -133,14 +149,14 @@ OLLAMA_BASE_URL=http://localhost:11434
 uvicorn app.api:app --reload
 ```
 
-The API will be available at:
+The application will be available at:
 
 - API: http://localhost:8000
-- Interactive documentation: http://localhost:8000/docs
+- Interactive API documentation: http://localhost:8000/docs
 
 ## API Usage
 
-### Classify a message
+### Classify a customer message
 
 **Endpoint:** `POST /classify`
 
@@ -160,24 +176,25 @@ Example response:
 }
 ```
 
-### Health checks
+### Health Checks
 
-| Endpoint | Purpose |
+| Endpoint | Description |
 |---|---|
+| `GET /` | Basic API endpoint |
 | `GET /health/live` | Confirms the API process is responding |
-| `GET /health/ready` | Checks Ollama connectivity and configured model availability |
+| `GET /health/ready` | Checks Ollama connectivity and model availability |
 
 The readiness endpoint returns HTTP 503 when the required model service is unavailable.
 
 ## Running with Docker
 
-Build and start the API container:
+Build and start the application:
 
 ```bash
 docker compose up -d --build
 ```
 
-Check its status:
+Check container status:
 
 ```bash
 docker compose ps
@@ -189,23 +206,56 @@ Stop the application:
 docker compose down
 ```
 
-The Docker Compose configuration uses `host.docker.internal` to connect the containerized API to Ollama running on the host.
+Docker Compose uses `host.docker.internal` to connect the containerized API to Ollama running on the host.
 
 Ollama must be running and accessible from the container.
 
-## Testing
+## Testing Strategy
 
-Run the automated test suite:
+The project separates automated unit/API tests from real-model integration testing.
+
+### Unit and API Tests
+
+Run:
 
 ```bash
 python -m pytest -v
 ```
 
-The project currently contains **14 passing automated tests**, covering classification logic, input validation, API behavior, and error scenarios.
+**14 tests** cover:
 
-Model interactions are mocked, so these tests do not require a running Ollama server.
+- API responses and request validation
+- Classification response parsing
+- Category validation
+- Ollama connection failures
+- Model response errors and timeouts
+- Liveness and readiness endpoints
 
-### Code quality
+External model interactions are mocked, allowing the tests to run without an Ollama server.
+
+### Real Ollama Integration Test
+
+Run:
+
+```bash
+python -m pytest -v -m integration
+```
+
+This test calls the actual Ollama model and verifies that the application receives a valid classification.
+
+Ollama and `llama3.2:3b` must be available locally.
+
+### Run All Tests
+
+With Ollama running:
+
+```bash
+python -m pytest -v -m ""
+```
+
+**Current test coverage by test count:** 15 tests, consisting of 14 unit/API tests and one real-model integration test.
+
+### Code Quality
 
 Run Ruff:
 
@@ -213,13 +263,15 @@ Run Ruff:
 ruff check app tests evaluation
 ```
 
-The project also includes a `pyproject.toml` file for tool configuration.
+Tool configuration is maintained in `pyproject.toml`.
 
 ## Model Evaluation
 
-The classifier was evaluated using synthetic, manually labeled customer support messages.
+The classifier was evaluated using small, synthetic, manually labeled customer support datasets.
 
-Two classification prompts were compared on a 50-message development dataset.
+Two prompts were compared on a 50-message development dataset. The improved prompt was subsequently evaluated on a separate 25-message test dataset.
+
+### Evaluation Results
 
 | Evaluation | Correct | Accuracy |
 |---|---:|---:|
@@ -227,60 +279,70 @@ Two classification prompts were compared on a 50-message development dataset.
 | Improved prompt — development | 49/50 | 98% |
 | Improved prompt — held-out test | 24/25 | 96% |
 
-The improved prompt includes more detailed category definitions and explicit rules for distinguishing billing, product questions, and general account inquiries.
+The improved prompt provides more detailed category definitions and explicit rules for ambiguous cases.
 
-### Run evaluation
+### Reproduce Evaluation
 
-Development dataset:
+Run the development evaluation:
 
 ```bash
 python -m evaluation.evaluate --dataset evaluation/dataset.csv --output evaluation/results.csv
 ```
 
-Held-out test dataset:
+Run the held-out evaluation:
 
 ```bash
 python -m evaluation.evaluate --dataset evaluation/test.csv --output evaluation/results_test.csv
 ```
 
-Analyze the saved results:
+Analyze saved predictions:
 
 ```bash
 python -m evaluation.metrics
 ```
 
-The evaluation workflow calculates classification accuracy and supports per-category precision, recall, F1-score, confusion-matrix inspection, and error analysis.
+The evaluation workflow supports accuracy, per-category precision, recall, F1-score, confusion-matrix inspection, and error analysis.
 
-### Evaluation limitations
+### Evaluation Limitations
 
-- The datasets are small and synthetic.
-- The development dataset was used for prompt improvement.
-- The held-out test dataset contains only 25 examples.
-- LLM predictions can vary between runs and model versions.
-- Results do not establish production accuracy on real customer messages.
+- Datasets are small and synthetic.
+- The development dataset informed prompt improvements.
+- The held-out test set contains only 25 examples.
+- Model predictions may vary between runs.
+- The results do not establish accuracy on real-world customer support traffic.
+
+The evaluation results should be interpreted as preliminary experimental findings.
 
 ## Continuous Integration
 
-A GitHub Actions workflow is configured in `.github/workflows/ci.yml`.
+GitHub Actions is configured through:
 
-On pushes and pull requests, the workflow is designed to:
+`.github/workflows/ci.yml`
 
-1. Set up Python 3.13.
-2. Install project dependencies.
-3. Run Ruff static checks.
-4. Execute the automated pytest suite.
+On pushes and pull requests, the workflow:
 
-The workflow does not require Ollama or Docker because model interactions are mocked.
+1. Sets up Python 3.13.
+2. Installs project dependencies.
+3. Runs Ruff static checks.
+4. Executes unit and API tests.
+
+The real-model integration test is excluded from the default CI workflow because it requires a running Ollama server.
+
+**CI status:** The latest workflow passed at the time of this README update.
 
 ## Future Improvements
 
 - Expand evaluation with larger, more diverse datasets.
-- Add confidence estimation and human-review handling for ambiguous messages.
-- Introduce request logging and performance monitoring.
+- Introduce confidence estimation and human-review handling for ambiguous requests.
+- Add structured request logging and monitoring.
 - Benchmark inference latency and throughput.
-- Add integration tests for real Ollama inference.
-- Evaluate alternative local models and classification strategies.
+- Evaluate alternative local models and prompt strategies.
+- Extend automated integration testing to a dedicated model-enabled environment.
 
 ## Project Status
 
-Functional prototype with automated testing, Docker support, and an evaluation workflow. Intended as a portfolio project demonstrating practical LLM integration and software engineering practices.
+**Functional prototype — tested and containerized.**
+
+The project demonstrates an end-to-end local LLM classification workflow with API development, structured validation, error handling, automated testing, Docker support, continuous integration, and reproducible evaluation.
+
+It is intended as an AI engineering portfolio project rather than a production-deployed customer support service.
