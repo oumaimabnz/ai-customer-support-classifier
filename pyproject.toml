@@ -7,3 +7,7 @@ select = ["E4", "E7", "E9", "F", "I", "SIM"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = [
+    "integration: tests requiring a running Ollama server"
+]
+addopts = "-m 'not integration'"
