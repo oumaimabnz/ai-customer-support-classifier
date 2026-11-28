@@ -94,11 +94,10 @@ Each request produces one classification category.
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/ai-customer-support-classifier.git
+git clone https://github.com/oumaimabnz/ai-customer-support-classifier.git
 cd ai-customer-support-classifier
 ```
 
-Replace `YOUR_USERNAME` with your GitHub username.
 
 ### 2. Download the language model
 
