@@ -327,7 +327,6 @@ On pushes and pull requests, the workflow:
 
 The real-model integration test is excluded from the default CI workflow because it requires a running Ollama server.
 
-**CI status:** The latest workflow passed at the time of this README update.
 
 ## Future Improvements
 
